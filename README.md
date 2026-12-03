@@ -14,7 +14,7 @@ Almost everything visitors read lives in **`public/content.js`**: event date, ab
 
 The booth map uses a 100 × 60 grid. Each booth has `x, y` (top-left corner) and `w, h` (size).
 
-Headings and button labels (English + Thai) live at the top of **`public/site.js`** in the `STR` object. The Thai wording for the new pages was drafted by an AI and should be reviewed by a native speaker.
+Headings, page titles and button labels (English + Thai) live in **`public/strings.js`** in the `STR` object. The Thai wording for the new pages was drafted by an AI and should be reviewed by a native speaker.
 
 **Hero background (animated ASCII):** the home hero draws red blood cells as live characters (`public/hero-ascii.js`, from the density map `public/assets/hero-density.webp`). The cells shimmer and breathe, a lens follows the cursor/finger, a click or tap sends a ripple, and it blooms outward on load. It pauses when off-screen, and shows one still frame for visitors who prefer reduced motion. It is set by `data-live` on the hero in `public/index.html`. If it can't start, the page falls back to the still image in `data-media` (`public/assets/hero-ascii.webp`). `/assets/hero-ascii-plant.webp` is an alternative still. Strength is the `opacity` on `.hero-ascii canvas` in `public/site.css`; speeds and sizes are at the top of `frame()` in `hero-ascii.js`.
 
@@ -39,12 +39,23 @@ public/          static site (served as-is)
   assets/icons/  SVG icons exported from Figma
   assets/photos/ decoration-only photos on the About page (personal photos, NOT of the major, so no alt text or captions; list in DECOR_PHOTOS in site.js)
   content.js     event data: sessions + capacity (read by the server), text, schedule, booths, FAQ
+  strings.js     headings, page titles and button labels, English + Thai (STR)
+  robots.txt     crawler rules
   admin.html     staff page
   app.js, styles.css   older single-page site, no longer used by any page (safe to delete)
-src/index.js     Worker: /api/sessions, /api/register, /api/admin/*
+src/index.js     Worker: /api/sessions, /api/register, /api/admin/*, and page routing
+src/seo.js       server-filled page text, Thai URLs, search tags, sitemap.xml, llms.txt
 migrations/      D1 database schema
 wrangler.jsonc   Cloudflare config
 ```
+
+## Search and AI visibility (SEO / GEO)
+
+`src/seo.js` runs in the Worker. It fills each page's text into the HTML before it is sent (most AI crawlers don't run JavaScript), serves Thai versions under `/th` (`/th/about`, …), adds the canonical, language, social-share and structured-data tags, and builds `/sitemap.xml` and `/llms.txt` from `content.js`. `public/robots.txt` and the share image `public/assets/og.png` are plain files.
+
+- Set `EVENT.startsAt` in `content.js` (for example `2027-01-16T09:00:00+07:00`) once the date is confirmed. Event structured data then appears by itself.
+- Replace `contactEmail` with a real address. Until then it is left out of everything the server sends to crawlers.
+- A new page needs an entry in `PAGES` (`src/seo.js`), `PAGE_PATHS` (`public/site.js`) and `run_worker_first` (`wrangler.jsonc`).
 
 ## Deploy (one-time setup)
 

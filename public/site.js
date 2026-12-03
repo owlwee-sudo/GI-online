@@ -1,182 +1,7 @@
 // GI Open House 2027 — shared site script.
 // Renders nav/footer, bilingual copy, content from content.js, the registration form and the pass.
-import { EVENT, ABOUT, SCHEDULE, SESSIONS, MAP, FAQ } from "/content.js";
-
-/* ==========================================================================
-   Copy (EN / TH). Event facts, pillars, schedule, FAQ and map live in content.js.
-   ========================================================================== */
-const STR = {
-  en: {
-    title_home: "GI Open House 2027 — Global Health Innovation",
-    title_openhouse: "OpenHouse — GI Open House 2027",
-    title_about: "About — Global Health Innovation Major",
-    title_faq: "FAQ — GI Open House 2027",
-    skip: "Skip to main content",
-    nav_home: "Home", nav_openhouse: "OpenHouse", nav_about: "About", nav_faq: "FAQ", nav_resources: "Resources",
-    navRegister: "Register", navLabel: "Primary", soon: "Coming soon",
-    menuOpen: "Open menu", menuClose: "Close menu", menuTitle: "Menu", menuRegister: "Register now",
-    quote: "“Every cure starts with a question.”", scroll: "Scroll down",
-    hereAt: "here at", brandTitle: "Global Health Innovation.",
-    aboutEyebrow: "About the major",
-    aboutStatement: "An upper-secondary major bringing together <b>medical science</b>, <b>health innovation</b>, and <b>interdisciplinary inquiry</b>.",
-    exploreEyebrow: "Inside the major", exploreTitle: "What you’ll explore.",
-    joinUs: "join us at", factDate: "Date", factEntry: "Entry", factVenue: "Venue",
-    ctaRegister: "Register now", ctaExplore: "Explore OpenHouse",
-    ohNote: "Free admission · Register 1–5 visitors on one pass",
-    closeQ: "What’s your question?", closeSub: "Bring it to the Open House and ask GI students and teachers in person.",
-    footBrand: "GI — Global Health Innovation", footLinks: "Footer",
-    linkFacebook: "Facebook", linkOpenChat: "LINE OpenChat", linkMaps: "Google Maps", linkCampus: "Campus map", linkContact: "Contact",
-    copyright: "© 2027 Global Health Innovation · gi-spsm.com",
-    ohEyebrow: "OpenHouse · 2027", ohHeroTitle: "Visit the GI exhibition.",
-    ohLead: "Tour GI student showcases and interactive stations in guided groups, then talk directly with GI students and teachers about the major.",
-    factEntryVal: "Guided groups · 1–5 per pass", factAdmission: "Admission", factFree: "Free",
-    howDay: "How the day works", dayEyebrow: "On the day", dayTitle: "How the day works.",
-    dayNote: "Exact times and rooms are still to be announced. Follow @gi.spsm on Instagram for updates.",
-    stepTitles: ["Check-in", "Major intro", "Guided tour", "Q&A desk"],
-    regEyebrow: "Register", regTitle: "Reserve your group’s pass.",
-    regLead: "Admission is free. Visitors tour the exhibition in guided groups — register your group (1–5 people) to receive your 6-character check-in pass.",
-    roleLabel: "Visitor role *",
-    roles: [
-      { id: "student", label: "Student" }, { id: "parent", label: "Parent" },
-      { id: "teacher", label: "Teacher / Counselor" }, { id: "other", label: "Guest" },
-    ],
-    nameLabel: "Full name *", emailLabel: "Email address *", phoneLabel: "Phone number *",
-    gradeLabel: "Grade / Track (optional)", schoolLabel: "School / Organization (optional)",
-    namePh: "Your full name", emailPh: "name@example.com", phonePh: "08X XXX XXXX",
-    gradePh: "e.g. M.3 / Science-Math", schoolPh: "Your school",
-    sessionLabel: "Select entry group *", seatsFmt: "{rem} / {cap} spots open", full: "Full",
-    guestsLabel: "Group size *", guestsHelp: "1–5 visitors", guestsMinus: "Fewer visitors", guestsPlus: "More visitors",
-    sourceLabel: "How did you hear about us?", sourcePh: "Choose an option",
-    sources: [
-      { id: "instagram", label: "Instagram (@gi.spsm)" }, { id: "friend", label: "Friend or Senior" },
-      { id: "school", label: "School Announcement / Teacher" }, { id: "web", label: "Website / Search" },
-      { id: "other", label: "Other" },
-    ],
-    consentText: "I consent to GI Open House 2027 storing my registration details solely for group check-in and event capacity planning.",
-    submitBtn: "Confirm group entry →", submittingBtn: "Issuing pass…",
-    errors: {
-      consent: "Please accept the data consent checkbox before submitting.",
-      invalid: "Please check your name, email address, phone number, and selected group.",
-      full: "That entry group has reached capacity. Please choose the other slot.",
-      duplicate: "This email is already registered for the selected entry group.",
-      server: "Unable to complete registration right now. Please try again in a moment.",
-    },
-    successMsg: "Group entry confirmed. Present pass code {code} at the GI Check-In Desk.",
-    passLabel: "Your pass", passKicker: "GI OPEN HOUSE 2027 · ADMIT PASS",
-    passSession: "SESSION", passGuests: "GUESTS", passCheckin: "CHECK-IN", passCodeLabel: "CHECK-IN CODE", passDesk: "GI Desk",
-    guestOne: "{n} Guest", guestMany: "{n} Guests",
-    passPreview: "Preview pass", passConfirmed: "Confirmed · GI Desk",
-    passCopy: "Copy", passCopied: "Copied!", passSave: "Save pass",
-    passCaption: "Save the pass image, or bring your 6-character code to the GI Check-In Desk to join your group.",
-    passHint: "Confirm your group entry first to get your personal pass.",
-    passVisitor: "VISITOR", passSessionLong: "ENTRY GROUP", passGuestsLong: "GROUP SIZE", passDeskLong: "CHECK-IN", passSample: "Guest Preview",
-    walletGoogle: "Add to Google Wallet", walletSamsung: "Add to Samsung Wallet",
-    walletLoading: "Generating wallet pass…",
-    walletNotConfigured: "{provider} credentials are not configured yet. Use Save pass for now.",
-    walletError: "Could not generate wallet pass right now. Please try Save pass instead.",
-    venueEyebrow: "Venue", venueTitle: "Getting there.",
-    transit: [["BTS", "Asok · Exit 3"], ["MRT", "Sukhumvit or Phetchaburi"], ["Airport Rail Link", "Makkasan"], ["Boat", "Khlong Saen Saep · Prasanmit Pier"]],
-    btnMaps: "Google Maps ↗", btnCampus: "Campus map ↗",
-    mapLabel: "Campus map", giSuffix: " · GI exhibition", legend: "GI exhibition — Witthayawirot Building, floors TBA",
-    aboutTitle: "Global Health\nInnovation Major.",
-    aboutLead: "An upper-secondary major bringing together medical science, health innovation, and interdisciplinary inquiry.",
-    whereLabel: "Where", whereVal: "{venue}, Bangkok",
-    studyEyebrow: "Curriculum", studyTitle: "What you’ll study.",
-    showEyebrow: "Student work", showTitle: "Student showcases.",
-    showLead: "Detailed Open House student showcases will be announced closer to the event date.",
-    photoSoon: "Photo coming soon", showTba: "Showcase title — TBA", showCaption: "Announced closer to the event date.",
-    joinQ: "Thinking about joining GI?",
-    joinSub: "Ask GI students and teachers about coursework, M.4 admissions, and campus life at the Open House.",
-    faqEyebrow: "FAQ", faqTitle: "Questions, answered.",
-    stillQ: "Still have a question?", stillSub: "Message us on Facebook or join our LINE OpenChat (เอกจี๋ จี ไอ (GI)). Schedule and room updates are posted there too.",
-    msgBtn: "Message on Facebook ↗", openChatBtn: "Join LINE OpenChat ↗",
-  },
-  th: {
-    title_home: "GI Open House 2027 — Global Health Innovation",
-    title_openhouse: "OpenHouse — GI Open House 2027",
-    title_about: "เกี่ยวกับวิชาเอก — Global Health Innovation",
-    title_faq: "คำถามที่พบบ่อย — GI Open House 2027",
-    skip: "ข้ามไปยังเนื้อหาหลัก",
-    nav_home: "หน้าหลัก", nav_openhouse: "OpenHouse", nav_about: "เกี่ยวกับ", nav_faq: "คำถามที่พบบ่อย", nav_resources: "แหล่งข้อมูล",
-    navRegister: "ลงทะเบียน", navLabel: "เมนูหลัก", soon: "เร็ว ๆ นี้",
-    menuOpen: "เปิดเมนู", menuClose: "ปิดเมนู", menuTitle: "เมนู", menuRegister: "ลงทะเบียนเลย",
-    quote: "“ทุกการรักษา เริ่มต้นจากคำถาม”", scroll: "เลื่อนลง",
-    hereAt: "ที่", brandTitle: "Global Health Innovation.",
-    aboutEyebrow: "เกี่ยวกับวิชาเอก",
-    aboutStatement: "วิชาเอกระดับมัธยมศึกษาตอนปลายที่บูรณาการ<b>วิทยาศาสตร์การแพทย์</b> <b>นวัตกรรมสุขภาพ</b> และ<b>การเรียนรู้แบบสหวิทยาการ</b>",
-    exploreEyebrow: "ภายในวิชาเอก", exploreTitle: "สิ่งที่คุณจะได้เรียนรู้",
-    joinUs: "ร่วมงาน", factDate: "วันที่", factEntry: "การเข้าชม", factVenue: "สถานที่",
-    ctaRegister: "ลงทะเบียนเลย", ctaExplore: "ดูรายละเอียด OpenHouse",
-    ohNote: "เข้าร่วมฟรี · ลงทะเบียน 1–5 ท่านต่อหนึ่งบัตรผ่าน",
-    closeQ: "คุณมีคำถามอะไร?", closeSub: "นำคำถามมาถามนักเรียนและครู GI ได้ที่งาน Open House",
-    footBrand: "GI — Global Health Innovation", footLinks: "ลิงก์ท้ายหน้า",
-    linkFacebook: "Facebook", linkOpenChat: "LINE OpenChat", linkMaps: "Google Maps", linkCampus: "แผนผังโรงเรียน", linkContact: "ติดต่อ",
-    copyright: "© 2570 Global Health Innovation · gi-spsm.com",
-    ohEyebrow: "OpenHouse · 2570", ohHeroTitle: "มาชมนิทรรศการ GI",
-    ohLead: "เดินชมผลงานนักเรียน GI และสถานีกิจกรรมเป็นกลุ่ม แล้วพูดคุยกับนักเรียนและครู GI เกี่ยวกับวิชาเอกโดยตรง",
-    factEntryVal: "เข้าชมเป็นกลุ่ม · 1–5 ท่านต่อบัตร", factAdmission: "ค่าเข้าชม", factFree: "ฟรี",
-    howDay: "ขั้นตอนในวันงาน", dayEyebrow: "ในวันงาน", dayTitle: "ขั้นตอนในวันงาน",
-    dayNote: "เวลาและห้องจัดงานจะประกาศอีกครั้ง ติดตามได้ที่ Instagram @gi.spsm",
-    stepTitles: ["เช็คอิน", "แนะนำวิชาเอก", "เดินชมนิทรรศการ", "ถาม–ตอบ"],
-    regEyebrow: "ลงทะเบียน", regTitle: "จองบัตรผ่านสำหรับกลุ่มของคุณ",
-    regLead: "เข้าร่วมงานฟรี เดินชมนิทรรศการแบบเป็นกลุ่ม ลงทะเบียน 1–5 ท่านต่อกลุ่มเพื่อรับรหัสผ่าน 6 หลักสำหรับแสดงที่จุดเช็คอิน",
-    roleLabel: "สถานะผู้เข้าร่วม *",
-    roles: [
-      { id: "student", label: "นักเรียน" }, { id: "parent", label: "ผู้ปกครอง" },
-      { id: "teacher", label: "ครูแนะแนว" }, { id: "other", label: "บุคคลทั่วไป" },
-    ],
-    nameLabel: "ชื่อ–นามสกุล *", emailLabel: "อีเมล *", phoneLabel: "เบอร์โทรศัพท์ *",
-    gradeLabel: "ระดับชั้น / สายการเรียน (ไม่บังคับ)", schoolLabel: "โรงเรียน / สังกัด (ไม่บังคับ)",
-    namePh: "ชื่อ–นามสกุล", emailPh: "name@example.com", phonePh: "08X XXX XXXX",
-    gradePh: "เช่น ม.3 / วิทย์-คณิต", schoolPh: "โรงเรียนของคุณ",
-    sessionLabel: "เลือกรอบเข้าชมแบบกลุ่ม *", seatsFmt: "ว่าง {rem} / {cap} ที่", full: "เต็มแล้ว",
-    guestsLabel: "จำนวนผู้ร่วมกลุ่ม *", guestsHelp: "1–5 ท่าน", guestsMinus: "ลดจำนวนผู้เข้าชม", guestsPlus: "เพิ่มจำนวนผู้เข้าชม",
-    sourceLabel: "ทราบข่าวงานนี้จากช่องทางใด", sourcePh: "เลือกช่องทาง",
-    sources: [
-      { id: "instagram", label: "Instagram (@gi.spsm)" }, { id: "friend", label: "เพื่อนหรือรุ่นพี่แนะนำ" },
-      { id: "school", label: "ประกาศโรงเรียน / อาจารย์" }, { id: "web", label: "เว็บไซต์ / ค้นหา" },
-      { id: "other", label: "อื่น ๆ" },
-    ],
-    consentText: "ยินยอมให้ทีมงาน GI Open House 2027 จัดเก็บข้อมูลเพื่อใช้ยืนยันการเข้าชมแบบกลุ่มและบริหารจำนวนผู้เข้าร่วม",
-    submitBtn: "ยืนยันรอบเข้าชมแบบกลุ่ม →", submittingBtn: "กำลังออกบัตรผ่าน…",
-    errors: {
-      consent: "กรุณากดยืนยันความยินยอมก่อนส่งแบบฟอร์ม",
-      invalid: "กรุณาตรวจสอบชื่อ อีเมล เบอร์โทรศัพท์ และรอบที่เลือกให้ถูกต้อง",
-      full: "รอบเข้าชมที่เลือกเต็มแล้ว กรุณาเลือกอีกรอบ",
-      duplicate: "อีเมลนี้ได้ลงทะเบียนในรอบเข้าชมที่เลือกไว้แล้ว",
-      server: "ไม่สามารถบันทึกข้อมูลได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง",
-    },
-    successMsg: "ลงทะเบียนกลุ่มสำเร็จ แสดงรหัสผ่าน {code} ที่จุดเช็คอิน GI",
-    passLabel: "บัตรผ่านของคุณ", passKicker: "GI OPEN HOUSE 2570 · บัตรผ่านเข้างาน",
-    passSession: "รอบ", passGuests: "จำนวน", passCheckin: "เช็คอิน", passCodeLabel: "รหัสเช็คอิน", passDesk: "โต๊ะ GI",
-    guestOne: "{n} ท่าน", guestMany: "{n} ท่าน",
-    passPreview: "ตัวอย่างบัตร", passConfirmed: "ยืนยันแล้ว · โต๊ะ GI",
-    passCopy: "คัดลอก", passCopied: "คัดลอกแล้ว!", passSave: "บันทึกบัตร",
-    passCaption: "บันทึกภาพบัตร หรือนำรหัส 6 หลักมาแสดงที่โต๊ะลงทะเบียน GI เพื่อเข้าร่วมกลุ่มของคุณ",
-    passHint: "กรุณายืนยันการลงทะเบียนก่อนเพื่อรับบัตรผ่านส่วนตัว",
-    passVisitor: "ผู้เข้าร่วม", passSessionLong: "รอบเข้าชม", passGuestsLong: "จำนวนในกลุ่ม", passDeskLong: "จุดลงทะเบียน", passSample: "ตัวอย่างผู้ลงทะเบียน",
-    walletGoogle: "เพิ่มลง Google Wallet", walletSamsung: "เพิ่มลง Samsung Wallet",
-    walletLoading: "กำลังสร้างลิงก์บัตรผ่าน…",
-    walletNotConfigured: "ยังไม่ได้ตั้งค่าคีย์สำหรับ {provider} สามารถกดบันทึกบัตรใช้งานได้ทันที",
-    walletError: "ไม่สามารถสร้างบัตรผ่านดิจิทัลได้ในขณะนี้ กรุณาใช้ปุ่มบันทึกบัตรแทน",
-    venueEyebrow: "สถานที่", venueTitle: "การเดินทาง",
-    transit: [["BTS", "อโศก · ทางออก 3"], ["MRT", "สุขุมวิท หรือ เพชรบุรี"], ["Airport Rail Link", "มักกะสัน"], ["เรือ", "คลองแสนแสบ · ท่าประสานมิตร"]],
-    btnMaps: "Google Maps ↗", btnCampus: "แผนผังโรงเรียน ↗",
-    mapLabel: "แผนผังโรงเรียน", giSuffix: " · นิทรรศการ GI", legend: "นิทรรศการ GI — อาคารวิทยวิโรฒ ชั้นกำลังกำหนด",
-    aboutTitle: "วิชาเอกวิทยาศาสตร์\nนวัตกรรมทางการแพทย์",
-    aboutLead: "วิชาเอกระดับมัธยมศึกษาตอนปลายที่บูรณาการวิทยาศาสตร์การแพทย์ นวัตกรรมสุขภาพ และการเรียนรู้แบบสหวิทยาการ",
-    whereLabel: "สถานที่เรียน", whereVal: "{venue}",
-    studyEyebrow: "หลักสูตร", studyTitle: "สิ่งที่คุณจะเรียน",
-    showEyebrow: "ผลงานนักเรียน", showTitle: "ผลงานนักเรียน",
-    showLead: "รายละเอียดผลงานนักเรียนในงาน Open House จะประกาศเพิ่มเติมใกล้ถึงวันงาน",
-    photoSoon: "ภาพเร็ว ๆ นี้", showTba: "ชื่อผลงาน — เร็ว ๆ นี้", showCaption: "ประกาศใกล้ถึงวันงาน",
-    joinQ: "สนใจเรียน GI ไหม?",
-    joinSub: "ถามนักเรียนและครู GI เรื่องการเรียน การรับสมัคร ม.4 และชีวิตในโรงเรียนได้ที่งาน Open House",
-    faqEyebrow: "คำถามที่พบบ่อย", faqTitle: "คำถามที่พบบ่อย",
-    stillQ: "ยังมีคำถามอยู่ไหม?", stillSub: "ทักเรามาทาง Facebook หรือเข้าร่วม LINE OpenChat (เอกจี๋ จี ไอ (GI)) ได้เลย เราอัปเดตตารางเวลาและห้องจัดงานที่นั่นด้วย",
-    msgBtn: "ทักเราทาง Facebook ↗", openChatBtn: "เข้าร่วม LINE OpenChat ↗",
-  },
-};
+import { EVENT, ABOUT, SCHEDULE, SESSIONS, MAP, FAQ, NEWS } from "/content.js";
+import { STR } from "/strings.js";
 
 /* ==========================================================================
    State + helpers
@@ -184,7 +9,11 @@ const STR = {
 const PAGE = document.body.dataset.page || "home";
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Thai pages live under /th so search engines can index them; src/seo.js serves them.
+const PAGE_PATHS = ["/", "/openhouse", "/about", "/faq", "/newsroom"];
+
 function loadLang() {
+  if (/^\/th(\/|$)/.test(location.pathname)) return "th";
   try {
     const v = localStorage.getItem("gi-lang");
     if (v === "en" || v === "th") return v;
@@ -195,6 +24,7 @@ function loadLang() {
 const state = {
   lang: loadLang(),
   role: "student",
+  newsCategory: "all",
   session: SESSIONS[0].id,
   guests: 1,
   availability: SESSIONS.map((x) => ({ id: x.id, capacity: x.capacity, remaining: x.capacity })),
@@ -212,11 +42,27 @@ const esc = (str) =>
   String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pad2 = (n) => String(n).padStart(2, "0");
 
+function localHref(href) {
+  const [, path, tail] = href.match(/^([^?#]*)(.*)$/);
+  const bare = path.replace(/^\/th(?=\/|$)/, "") || "/";
+  if (!PAGE_PATHS.includes(bare)) return href;
+  if (state.lang !== "th") return bare + tail;
+  return (bare === "/" ? "/th" : `/th${bare}`) + tail;
+}
+
+// Keep the address bar and every internal link on the current language.
+function syncUrls() {
+  $$('a[href^="/"]').forEach((a) => a.setAttribute("href", localHref(a.getAttribute("href"))));
+  const here = location.pathname + location.search + location.hash;
+  if (localHref(here) !== here) history.replaceState(history.state, "", localHref(here));
+}
+
 /* ==========================================================================
    Chrome: nav, mobile menu, footer
    ========================================================================== */
 const NAV = [
   { id: "home", href: "/" },
+  { id: "newsroom", href: "/newsroom" },
   { id: "openhouse", href: "/openhouse" },
   { id: "about", href: "/about" },
   { id: "faq", href: "/faq" },
@@ -506,6 +352,85 @@ function renderEventBits() {
   if (fb) fb.href = EVENT.facebook;
   const openChat = $("#openChatLink");
   if (openChat) openChat.href = EVENT.openChat;
+  const ig = $("#igLink");
+  if (ig) ig.href = EVENT.instagram;
+}
+
+function renderNews() {
+  const filtersEl = $("#newsFilters");
+  const featuredEl = $("#newsFeatured");
+  const listEl = $("#newsList");
+  if (!filtersEl && !featuredEl && !listEl) return;
+
+  const catLabels = s("newsCats") || {};
+  const cats = ["all", "openhouse", "major", "community"];
+  if (filtersEl) {
+    filtersEl.innerHTML = cats
+      .map(
+        (cat) =>
+          `<button type="button" class="pill" data-news-cat="${cat}" aria-pressed="${state.newsCategory === cat}">${esc(catLabels[cat] || cat)}</button>`
+      )
+      .join("");
+  }
+
+  const filtered =
+    state.newsCategory === "all" ? NEWS : NEWS.filter((n) => n.category === state.newsCategory);
+
+  let feat = null;
+  if (featuredEl) {
+    feat = state.newsCategory === "all" ? NEWS.find((n) => n.featured) || null : null;
+    if (feat) {
+      featuredEl.hidden = false;
+      featuredEl.innerHTML = `
+        <article class="news-featured-card">
+          <div class="news-featured-meta">
+            <span class="chip">${esc(s("newsFeatured"))}</span>
+            <span class="chip">${esc(catLabels[feat.category] || feat.category)}</span>
+            <span class="news-date">${esc(t(feat.date))}</span>
+          </div>
+          <h2 class="news-featured-title">${esc(t(feat.title))}</h2>
+          <p class="news-item-body">${esc(t(feat.summary))}</p>
+          ${feat.href && feat.cta ? `<a class="news-link" href="${esc(feat.href)}">${esc(t(feat.cta))}</a>` : ""}
+        </article>`;
+    } else {
+      featuredEl.hidden = true;
+      featuredEl.innerHTML = "";
+    }
+  }
+
+  if (listEl) {
+    const listItems = feat ? filtered.filter((n) => n.id !== feat.id) : filtered;
+    listEl.innerHTML = listItems.length
+      ? listItems
+          .map(
+            (item) => `
+          <article class="news-item">
+            <div class="news-meta">
+              <span class="news-date">${esc(t(item.date))}</span>
+              <span class="chip">${esc(catLabels[item.category] || item.category)}</span>
+            </div>
+            <div class="news-content">
+              <h3 class="news-item-title">${esc(t(item.title))}</h3>
+              <p class="news-item-body">${esc(t(item.summary))}</p>
+              ${item.href && item.cta ? `<a class="news-link" href="${esc(item.href)}">${esc(t(item.cta))}</a>` : ""}
+            </div>
+          </article>`
+          )
+          .join("")
+      : `<p class="body muted">${esc(s("newsEmpty"))}</p>`;
+  }
+}
+
+function initNewsroom() {
+  const filtersEl = $("#newsFilters");
+  if (!filtersEl) return;
+  filtersEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-news-cat]");
+    if (!btn) return;
+    state.newsCategory = btn.dataset.newsCat;
+    renderNews();
+    syncUrls();
+  });
 }
 
 function renderMap() {
@@ -537,8 +462,7 @@ function renderRoles() {
   el.innerHTML = STR[state.lang].roles
     .map((r) => {
       const on = state.role === r.id;
-      return `<button type="button" class="pill" data-role="${r.id}" aria-pressed="${on}">
-        <img src="/assets/icons/${on ? "pill-dot-active" : "pill-dot"}.svg" width="6" height="6" alt="" />${esc(r.label)}</button>`;
+      return `<button type="button" class="pill" data-role="${r.id}" aria-pressed="${on}">${esc(r.label)}</button>`;
     })
     .join("");
 }
@@ -983,12 +907,14 @@ function renderAll() {
   renderFaq();
   renderTransit();
   renderEventBits();
+  renderNews();
   renderMap();
   renderRoles();
   renderSources();
   renderSessions();
   renderStepper();
   renderPass();
+  syncUrls();
   observeReveals();
 }
 
@@ -1016,5 +942,6 @@ window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => { if (
 renderAll();
 splitWords();
 initRegister();
+initNewsroom();
 initNavReveal();
 loadHeroAscii();

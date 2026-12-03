@@ -1,5 +1,6 @@
 // GI Open House — Cloudflare Worker
-// Static files in /public are served automatically. This Worker only handles /api/* routes.
+// Static files in /public are served automatically. This Worker handles /api/* routes, and
+// the pages themselves so search engines and AI crawlers get filled-in HTML (see seo.js).
 import { SESSIONS } from "../public/content.js";
 import {
   isGoogleWalletConfigured,
@@ -7,6 +8,7 @@ import {
   buildGoogleWalletUrl,
   buildSamsungWalletUrl,
 } from "./wallet.js";
+import { matchPage, servePage, sitemap, llmsTxt } from "./seo.js";
 
 const ROLES = ["student", "parent", "teacher", "other"];
 const MAX_GUESTS = 5;
@@ -206,6 +208,16 @@ export default {
       }
 
       if (pathname.startsWith("/api/")) return json({ error: "not_found" }, 404);
+
+      if (method === "GET" || method === "HEAD") {
+        if (pathname === "/sitemap.xml") return sitemap();
+        if (pathname === "/llms.txt") return llmsTxt();
+        const page = matchPage(pathname);
+        if (page?.lang === "th" && pathname.endsWith("/")) {
+          return Response.redirect(new URL(pathname.slice(0, -1) + url.search, url).toString(), 308);
+        }
+        if (page) return await servePage(request, env, page);
+      }
     } catch (e) {
       console.error(e);
       return json({ error: "server" }, 500);

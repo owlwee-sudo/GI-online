@@ -5,7 +5,9 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // These pages pass through the Worker, which fills in text and search tags (src/seo.js).
+    "run_worker_first": ["/", "/openhouse", "/about", "/faq", "/newsroom", "/th", "/th/*"]
   },
   "d1_databases": [
     {

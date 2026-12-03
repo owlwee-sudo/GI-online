@@ -7,9 +7,12 @@ export const EVENT = {
     th: "วิชาเอกวิทยาศาสตร์นวัตกรรมทางการแพทย์ โรงเรียนสาธิต มศว ประสานมิตร (ฝ่ายมัธยม)",
     en: "The Global Health Innovation Major at Srinakharinwirot University Prasarnmit Demonstration School (Secondary).",
   },
-  startsAt: "",
-  dateText: { th: "กำหนดวันจัดงานเร็ว ๆ นี้ · 2570", en: "Date TBA · 2027" },
-  shortDate: { th: "กำหนดวันเร็ว ๆ นี้ · 2570", en: "Date TBA · 2027" },
+  startsAt: "2027-01-24",
+  dateText: { th: "วันอาทิตย์ที่ 24 มกราคม 2570", en: "Sunday, January 24, 2027" },
+  shortDate: { th: "อา. 24 ม.ค. 2570", en: "Sun, 24 Jan 2027" },
+  theme: { th: "SPSM Open House 2027 · Blue Ocean", en: "SPSM Open House 2027 · Blue Ocean" },
+  schoolRegistrationWindow: { th: "8 ธ.ค. 2569 – 15 ม.ค. 2570", en: "Dec 8, 2026 – Jan 15, 2027" },
+  schoolPortalUrl: "https://home.e-spsm.online/",
   timeText: { th: "เข้าชมแบบกลุ่มตามรอบ", en: "Guided Group Entry" },
   venue: {
     th: "โรงเรียนสาธิตมหาวิทยาลัยศรีนครินทรวิโรฒ ประสานมิตร (ฝ่ายมัธยม)",
@@ -384,6 +387,16 @@ export const MAP = {
 export const FAQ = [
   {
     q: {
+      th: "วิชาเอกวิทยาศาสตร์นวัตกรรมทางการแพทย์ (GI) คืออะไร?",
+      en: "What is the Global Health Innovation (GI) major?",
+    },
+    a: {
+      th: "GI คือวิชาเอกระดับมัธยมศึกษาตอนปลาย (ม.4–ม.6) ของโรงเรียนสาธิตมหาวิทยาลัยศรีนครินทรวิโรฒ ประสานมิตร (ฝ่ายมัธยม) กรุงเทพฯ ที่บูรณาการวิทยาศาสตร์การแพทย์ นวัตกรรมสุขภาพ และการเรียนรู้แบบสหวิทยาการ มีนักเรียนประมาณ 50 คนต่อรุ่น",
+      en: "Global Health Innovation (GI) is an upper-secondary (M.4–M.6) major at Srinakharinwirot University Prasarnmit Demonstration School (Secondary) in Bangkok. It brings together medical science, health innovation, and interdisciplinary inquiry, with about 50 students per year.",
+    },
+  },
+  {
+    q: {
       th: "การเข้าชมงานแบบกลุ่มคืออะไร และลงทะเบียนอย่างไร?",
       en: "How does Guided Group Entry work, and how many visitors can join one pass?",
     },
@@ -394,12 +407,12 @@ export const FAQ = [
   },
   {
     q: {
-      th: "กำหนดวัน เวลา และห้องจัดกิจกรรมจะประกาศเมื่อใด?",
-      en: "When will the exact Open House date and room numbers be confirmed?",
+      th: "งานจัดวันใด เปิดลงทะเบียนเมื่อใด และห้องจัดกิจกรรมจะประกาศเมื่อใด?",
+      en: "When is the Open House, when is registration open, and when will room numbers be confirmed?",
     },
     a: {
-      th: "ขณะนี้วันจัดงานและเวลาแต่ละรอบอยู่ระหว่างการยืนยันอย่างเป็นทางการ (Date TBA · 2027) สามารถลงทะเบียนสำรองสิทธิ์ไว้ล่วงหน้าและติดตามประกาศห้องจัดแสดงได้ที่ Instagram @gi.spsm",
-      en: "The official event date, round schedule, and specific Witthayawirot exhibition rooms are currently TBA. You can reserve your group spot now and watch @gi.spsm on Instagram for final room and schedule announcements.",
+      th: "งาน SPSM Open House 2027 (Blue Ocean) จัดขึ้นในวันอาทิตย์ที่ 24 มกราคม 2570 สำหรับนักเรียนชั้น ป.6–ม.3 และผู้สนใจ โดยเปิดลงทะเบียนเข้าร่วมงานและสมัครแข่งขันของโรงเรียนระหว่างวันที่ 8 ธ.ค. 2569 – 15 ม.ค. 2570 (ทาง home.e-spsm.online) ส่วนเวลาเข้าชมแต่ละรอบและหมายเลขห้องจัดแสดงของวิชาเอก GI ในอาคารวิทยวิโรฒจะประกาศเพิ่มเติมทาง Instagram @gi.spsm",
+      en: "SPSM Open House 2027 (Blue Ocean) takes place on Sunday, January 24, 2027 for P.6–M.3 students and interested visitors. Official school event and competition registration runs from December 8, 2026 to January 15, 2027 (via home.e-spsm.online). Exact GI entry round times and Witthayawirot Building room numbers will be confirmed soon on Instagram @gi.spsm.",
     },
   },
   {
@@ -421,5 +434,72 @@ export const FAQ = [
       th: "โรงเรียนตั้งอยู่ที่ 176 ซอยสุขุมวิท 23 เดินทางสะดวกด้วย BTS อโศก (ทางออก 3), MRT สุขุมวิท / เพชรบุรี, Airport Rail Link มักกะสัน หรือเรือคลองแสนแสบท่าประสานมิตร",
       en: "Campus address: 176 Sukhumvit Soi 23, Watthana, Bangkok. Reachable via BTS Asok (Exit 3), MRT Sukhumvit or Phetchaburi, Airport Rail Link Makkasan, or the Khlong Saen Saep boat at Prasanmit Pier.",
     },
+  },
+];
+
+export const NEWS = [
+  {
+    id: "openhouse-2027-registration",
+    featured: true,
+    category: "openhouse",
+    date: { en: "Sun, 24 Jan 2027", th: "อา. 24 ม.ค. 2570" },
+    title: {
+      en: "Save the date: SPSM Open House 2027 “Blue Ocean” is on January 24, 2027",
+      th: "ปักหมุดวันงาน SPSM Open House 2027 “Blue Ocean” วันอาทิตย์ที่ 24 มกราคม 2570",
+    },
+    summary: {
+      en: "Join us at SWU Prasarnmit Secondary on Sunday, January 24, 2027 (for P.6–M.3 students and interested visitors). Official school event & competition registration runs Dec 8, 2026 – Jan 15, 2027. Reserve your free GI guided group pass (1–5 visitors) now — exact round times and Witthayawirot room numbers coming soon.",
+      th: "พบกันวันอาทิตย์ที่ 24 มกราคม 2570 ณ โรงเรียนสาธิต มศว ประสานมิตร (ฝ่ายมัธยม) สำหรับนักเรียนชั้น ป.6–ม.3 และผู้สนใจ เปิดลงทะเบียนเข้าร่วมงานและสมัครแข่งขันของโรงเรียนวันที่ 8 ธ.ค. 2569 – 15 ม.ค. 2570 และสามารถจองบัตรผ่านเข้าชมนิทรรศการ GI แบบกลุ่มฟรี (1–5 ท่าน) ได้เลย โดยเวลาแต่ละรอบและห้องในอาคารวิทยวิโรฒจะประกาศเพิ่มเติมเร็ว ๆ นี้",
+    },
+    href: "/openhouse#register",
+    cta: { en: "Reserve your pass →", th: "ลงทะเบียนรับบัตรผ่าน →" },
+  },
+  {
+    id: "student-showcases-tba",
+    featured: false,
+    category: "openhouse",
+    date: { en: "Jan 24, 2027", th: "24 ม.ค. 2570" },
+    title: {
+      en: "Student showcases & exhibition floor plan to be announced",
+      th: "เตรียมประกาศรายชื่อโครงงานนักเรียนและผังห้องนิทรรศการ",
+    },
+    summary: {
+      en: "Detailed student projects, interactive stations, and room numbers inside Witthayawirot Building will be published here closer to the Open House date.",
+      th: "รายละเอียดผลงานนักเรียน สถานีกิจกรรม และหมายเลขห้องภายในอาคารวิทยวิโรฒจะประกาศเพิ่มเติมที่หน้านี้เมื่อใกล้ถึงวันจัดงาน",
+    },
+    href: "/about#showcases",
+    cta: { en: "Explore showcases →", th: "ดูผลงานนักเรียน →" },
+  },
+  {
+    id: "community-channels",
+    featured: false,
+    category: "community",
+    date: { en: "Ongoing", th: "เปิดรับต่อเนื่อง" },
+    title: {
+      en: "Join the GI LINE OpenChat & follow @gi.spsm for live updates",
+      th: "เข้าร่วม LINE OpenChat และติดตาม @gi.spsm เพื่อรับข่าวสารล่าสุด",
+    },
+    summary: {
+      en: "Have questions about M.4 admissions, coursework, or Open House schedules? Connect with GI students and teachers via LINE OpenChat (เอกจี๋ จี ไอ (GI)), Facebook, or Instagram.",
+      th: "มีคำถามเรื่องการรับสมัคร ม.4 แผนการเรียน หรือตารางงาน Open House สามารถพูดคุยกับรุ่นพี่และอาจารย์ได้ทาง LINE OpenChat (เอกจี๋ จี ไอ (GI)), Facebook และ Instagram",
+    },
+    href: "/faq",
+    cta: { en: "Read the FAQ →", th: "อ่านคำถามที่พบบ่อย →" },
+  },
+  {
+    id: "four-cohorts",
+    featured: false,
+    category: "major",
+    date: { en: "Gen 1–4", th: "รุ่น 1–4" },
+    title: {
+      en: "Four cohorts of Global Health Innovation at SWU Prasarnmit",
+      th: "4 รุ่นแห่งการเรียนรู้วิชาเอก Global Health Innovation",
+    },
+    summary: {
+      en: "With around 50 students per year across M.4–M.6, GI continues to bring together medical science, health innovation, and interdisciplinary inquiry.",
+      th: "ด้วยนักเรียนประมาณ 50 คนต่อรุ่นในระดับ ม.4–M.6 วิชาเอก GI ยังคงบูรณาการวิทยาศาสตร์การแพทย์ นวัตกรรมสุขภาพ และการเรียนรู้แบบสหวิทยาการอย่างต่อเนื่อง",
+    },
+    href: "/about",
+    cta: { en: "About the major →", th: "เกี่ยวกับวิชาเอก →" },
   },
 ];
