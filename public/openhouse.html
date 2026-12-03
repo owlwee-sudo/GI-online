@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenHouse — GI Open House 2027</title>
+  <meta name="description" content="Reserve your guided group entry for GI Open House 2027 at SWU Prasarnmit Secondary. Free admission, 1–5 visitors per pass." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/site.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="openhouse">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="site-nav" id="siteNav"></header>
+
+  <main id="main">
+    <section class="screen" id="top">
+      <div class="col stack oh-hero" data-reveal>
+        <div class="head">
+          <p class="eyebrow" data-i18n="ohEyebrow">OpenHouse · 2027</p>
+          <h1 class="h-display" data-i18n="ohHeroTitle">Visit the GI exhibition.</h1>
+          <p class="lead" data-i18n="ohLead">Tour GI student showcases and interactive stations in guided groups, then talk directly with GI students and teachers about the major.</p>
+        </div>
+        <div class="facts" data-facts="openhouse"></div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#register" data-i18n="ctaRegister">Register now</a>
+          <a class="btn btn-secondary" href="#day" data-i18n="howDay">How the day works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="day">
+      <div class="col day-block">
+        <div class="head" data-reveal>
+          <p class="eyebrow" data-i18n="dayEyebrow">On the day</p>
+          <h2 class="h-section" data-i18n="dayTitle">How the day works.</h2>
+        </div>
+        <div class="steps" data-steps></div>
+        <p class="small muted" data-i18n="dayNote" data-reveal>Exact times and rooms are still to be announced. Follow @gi.spsm on Instagram for updates.</p>
+      </div>
+    </section>
+
+    <section class="register" id="register">
+      <div class="col-wide reg-wrap">
+        <div class="head" data-reveal>
+          <p class="eyebrow" data-i18n="regEyebrow">Register</p>
+          <h2 class="h-section" data-i18n="regTitle">Reserve your group’s pass.</h2>
+          <p class="lead" data-i18n="regLead">Admission is free. Visitors tour the exhibition in guided groups — register your group (1–5 people) to receive your 6-character check-in pass.</p>
+        </div>
+
+        <div class="reg-body">
+          <form class="form" id="registerForm" novalidate>
+            <div class="field-group" role="group" aria-labelledby="roleLabel">
+              <span class="label" id="roleLabel" data-i18n="roleLabel">Visitor role *</span>
+              <div class="pills" id="rolePills"></div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label class="label" for="inputName" data-i18n="nameLabel">Full name *</label>
+                <input class="input" id="inputName" name="name" type="text" maxlength="100" autocomplete="name" required placeholder="Your full name" data-i18n-attr="placeholder:namePh" />
+              </div>
+              <div class="field">
+                <label class="label" for="inputEmail" data-i18n="emailLabel">Email address *</label>
+                <input class="input" id="inputEmail" name="email" type="email" maxlength="120" autocomplete="email" required placeholder="name@example.com" data-i18n-attr="placeholder:emailPh" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label class="label" for="inputPhone" data-i18n="phoneLabel">Phone number *</label>
+                <input class="input" id="inputPhone" name="phone" type="tel" maxlength="20" autocomplete="tel" required placeholder="08X XXX XXXX" data-i18n-attr="placeholder:phonePh" />
+              </div>
+              <div class="field">
+                <label class="label" for="inputGrade" data-i18n="gradeLabel">Grade / Track (optional)</label>
+                <input class="input" id="inputGrade" name="grade" type="text" maxlength="20" placeholder="e.g. M.3 / Science-Math" data-i18n-attr="placeholder:gradePh" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="inputSchool" data-i18n="schoolLabel">School / Organization (optional)</label>
+              <input class="input" id="inputSchool" name="school" type="text" maxlength="120" autocomplete="organization" placeholder="Your school" data-i18n-attr="placeholder:schoolPh" />
+            </div>
+
+            <div class="field-group" role="group" aria-labelledby="sessionLabel">
+              <span class="label" id="sessionLabel" data-i18n="sessionLabel">Select entry group *</span>
+              <div class="sessions" id="sessionsGrid"></div>
+            </div>
+
+            <div class="row-2 row-end">
+              <div class="field-group" role="group" aria-labelledby="guestsLabel">
+                <span class="label" id="guestsLabel" data-i18n="guestsLabel">Group size *</span>
+                <div class="stepper">
+                  <span class="stepper-help" data-i18n="guestsHelp">1–5 visitors</span>
+                  <div class="stepper-ctrl">
+                    <button type="button" class="stepper-btn" id="guestsMinus" aria-label="Fewer visitors" data-i18n-attr="aria-label:guestsMinus">−</button>
+                    <span class="stepper-count" id="guestsCount" aria-live="polite">1</span>
+                    <button type="button" class="stepper-btn" id="guestsPlus" aria-label="More visitors" data-i18n-attr="aria-label:guestsPlus">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="inputSource" data-i18n="sourceLabel">How did you hear about us?</label>
+                <select class="input select is-empty" id="inputSource" name="source"></select>
+              </div>
+            </div>
+
+            <input class="hp" type="text" id="inputWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <label class="consent">
+              <input type="checkbox" id="inputConsent" name="consent" />
+              <span data-i18n="consentText">I consent to GI Open House 2027 storing my registration details solely for group check-in and event capacity planning.</span>
+            </label>
+
+            <p class="feedback" id="formFeedback" role="alert"></p>
+            <button class="btn btn-primary btn-block" id="submitBtn" type="submit" data-i18n="submitBtn">Confirm group entry →</button>
+          </form>
+
+          <aside class="pass-col" aria-label="Exhibition pass">
+            <span class="label" data-i18n="passLabel">Your pass</span>
+            <article class="pass" id="passCard">
+              <div class="pass-head">
+                <div class="pass-head-top"><span id="passKicker">GI OPEN HOUSE 2027 · ADMIT PASS</span><span id="passDate">Date TBA · 2027</span></div>
+                <div class="pass-head-bottom">
+                  <h3 class="pass-title">Global Health<br />Innovation</h3>
+                  <pre class="pass-dna" aria-hidden="true">*--A==T--*
+ \      /
+  *-G:C-*</pre>
+                </div>
+              </div>
+              <div class="pass-body">
+                <div class="pass-meta">
+                  <div><span class="pass-k" data-i18n="passSession">SESSION</span><span class="pass-v" id="passSession">Morning Group</span></div>
+                  <div><span class="pass-k" data-i18n="passGuests">GUESTS</span><span class="pass-v" id="passGuests">1 Guest</span></div>
+                  <div><span class="pass-k" data-i18n="passCheckin">CHECK-IN</span><span class="pass-v" id="passDesk">GI Desk</span></div>
+                </div>
+                <div class="pass-code-row">
+                  <div class="stack" style="gap:2px">
+                    <span class="pass-k" data-i18n="passCodeLabel">CHECK-IN CODE</span>
+                    <span class="pass-code" id="passCode">K7M9XP</span>
+                  </div>
+                  <span id="passBarcode"></span>
+                </div>
+              </div>
+              <img class="pass-perf" src="/assets/icons/pass-perforation.svg" width="446" height="1" alt="" />
+              <div class="pass-stub">
+                <div class="pass-status"><img src="/assets/icons/status-dot.svg" width="7" height="7" alt="" /><span id="passStatus">Preview pass</span></div>
+                <div class="pass-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="passCopy" data-i18n="passCopy">Copy</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="passSave" data-i18n="passSave">Save pass</button>
+                </div>
+              </div>
+            </article>
+            <p class="pass-caption" id="passCaption" data-i18n="passCaption" aria-live="polite">Save the pass image, or bring your 6-character code to the GI Check-In Desk to join your group.</p>
+            <div class="wallet" id="wallet">
+              <button type="button" class="btn btn-secondary btn-sm" id="walletGoogle" data-i18n="walletGoogle">Add to Google Wallet</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="walletSamsung" data-i18n="walletSamsung">Add to Samsung Wallet</button>
+              <p class="pass-caption" id="walletNote" aria-live="polite" style="flex-basis:100%"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="end-screen">
+      <section class="screen" id="getting-there">
+        <div class="venue-wrap">
+          <div class="venue-info" data-reveal>
+            <div class="head">
+              <p class="eyebrow" data-i18n="venueEyebrow">Venue</p>
+              <h2 class="h-section" data-i18n="venueTitle">Getting there.</h2>
+            </div>
+            <div class="stack" style="gap:6px">
+              <p class="venue-name">Srinakharinwirot University Prasarnmit Demonstration School (Secondary)</p>
+              <p class="body">176 Sukhumvit Soi 23, Khlong Toei Nuea, Watthana, Bangkok 10110</p>
+            </div>
+            <dl class="transit" data-transit></dl>
+            <div class="venue-links">
+              <a class="btn btn-secondary btn-sm" id="linkMaps" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btnMaps">Google Maps ↗</a>
+              <a class="btn btn-secondary btn-sm" id="linkCampus" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btnCampus">Campus map ↗</a>
+            </div>
+          </div>
+          <div class="map-col" data-reveal style="--d:120ms">
+            <div class="campus-map" id="campusMap"></div>
+            <p class="legend"><i aria-hidden="true"></i><span data-i18n="legend">GI exhibition — Witthayawirot Building, floors TBA</span></p>
+          </div>
+        </div>
+      </section>
+      <footer class="site-footer" id="siteFooter"></footer>
+    </div>
+  </main>
+
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

@@ -1,105 +1,425 @@
-// ============================================================
-//  GI OPEN HOUSE — SITE CONTENT
-//  Edit this file to change what the website says.
-//  Every text has a Thai (th) and English (en) version.
-//  Anything marked "TODO" is a placeholder: replace it with real info.
-//  This file is also read by the server (for session capacity),
-//  so registration limits stay in sync with what visitors see.
-// ============================================================
+// Single source of truth for GI Open House 2027 (pure ESM, no DOM access — imported by both browser & Cloudflare Worker).
 
 export const EVENT = {
   name: { th: "GI Open House 2027", en: "GI Open House 2027" },
+  brand: { th: "Global Health Innovation", en: "Global Health Innovation" },
   tagline: {
-    th: "เปิดบ้าน GI — มาดูว่าเราเรียน คิด และสร้างอะไรกัน", // TODO
-    en: "Come see how GI students learn, think and build.", // TODO
+    th: "วิชาเอกวิทยาศาสตร์นวัตกรรมทางการแพทย์ โรงเรียนสาธิต มศว ประสานมิตร (ฝ่ายมัธยม)",
+    en: "The Global Health Innovation Major at Srinakharinwirot University Prasarnmit Demonstration School (Secondary).",
   },
-  // ISO date-time with Thai timezone. Used for the countdown.
-  startsAt: "2027-01-16T08:30:00+07:00", // TODO: real date & time
-  dateText: { th: "วันเสาร์ที่ 16 มกราคม 2570", en: "Saturday, 16 January 2027" }, // TODO
-  timeText: { th: "08:30 – 15:30 น.", en: "8:30 AM – 3:30 PM" }, // TODO
+  startsAt: "",
+  dateText: { th: "กำหนดวันจัดงานเร็ว ๆ นี้ · 2570", en: "Date TBA · 2027" },
+  shortDate: { th: "กำหนดวันเร็ว ๆ นี้ · 2570", en: "Date TBA · 2027" },
+  timeText: { th: "เข้าชมแบบกลุ่มตามรอบ", en: "Guided Group Entry" },
   venue: {
-    th: "โรงเรียนสาธิตมหาวิทยาลัยศรีนครินทรวิโรฒ ประสานมิตร (ฝ่ายมัธยม)", // TODO: building / room
-    en: "Srinakharinwirot University Prasarnmit Demonstration School (Secondary)", // TODO
+    th: "โรงเรียนสาธิตมหาวิทยาลัยศรีนครินทรวิโรฒ ประสานมิตร (ฝ่ายมัธยม)",
+    en: "Srinakharinwirot University Prasarnmit Demonstration School (Secondary)",
   },
-  mapsUrl: "https://maps.google.com/?q=Satit+Prasarnmit+Secondary", // TODO: exact pin
-  contactEmail: "gi.openhouse@example.com", // TODO
-  instagram: "", // TODO e.g. "https://instagram.com/gi.spsm" (leave "" to hide)
+  shortVenue: {
+    th: "สาธิต มศว ประสานมิตร (ฝ่ายมัธยม)",
+    en: "SWU Prasarnmit Secondary",
+  },
+  address: {
+    th: "176 ซอยสุขุมวิท 23 แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110",
+    en: "176 Sukhumvit Soi 23, Khlong Toei Nuea, Watthana, Bangkok 10110",
+  },
+  mapsUrl: "https://maps.google.com/?q=Satit+Prasarnmit+Secondary",
+  campusMapUrl: "https://home.e-spsm.online/mapspsm/",
+  contactEmail: "gi.openhouse@example.com",
+  instagram: "https://instagram.com/gi.spsm",
+  instagramHandle: "@gi.spsm",
+  openChat: "https://line.me/ti/g2/edaQGV1F5IABz1YZGYKNENVBe7TgZ9sK7WjNMQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default",
+  openChatName: "เอกจี๋ จี ไอ (GI)",
+  facebook: "https://www.facebook.com/p/%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C-GI-61565403494305/",
+  facebookName: "วิทยาศาสตร์นวัตกรรมทางการแพทย์ - GI",
 };
 
 export const ABOUT = {
-  title: { th: "GI คืออะไร", en: "What is GI?" },
-  body: {
-    th: "TODO: เขียนอธิบายโครงการ GI สั้น ๆ 2–3 ประโยค — เป้าหมาย จุดเด่น และนักเรียนแบบไหนที่เหมาะกับ GI",
-    en: "TODO: Describe the GI program in 2–3 sentences — its goals, what makes it different, and who it's for.",
+  title: {
+    th: "วิชาเอกวิทยาศาสตร์นวัตกรรมทางการแพทย์ (GI)",
+    en: "Global Health Innovation Major",
   },
-  // Up to 4 highlight cards
+  body: {
+    th: "วิชาเอกระดับมัธยมศึกษาตอนปลาย โรงเรียนสาธิต มศว ประสานมิตร (ฝ่ายมัธยม) ที่บูรณาการวิทยาศาสตร์การแพทย์ นวัตกรรมสุขภาพ และการเรียนรู้แบบสหวิทยาการ โดยรายละเอียดโครงงานและบูธนิทรรศการจะประกาศเพิ่มเติมใกล้ถึงวันงาน",
+    en: "An upper-secondary major at Satit Prasarnmit Secondary (SWU) bringing together medical science, health innovation, and interdisciplinary inquiry. Detailed Open House student showcases will be announced closer to the event date.",
+  },
   highlights: [
-    { icon: "🔬", title: { th: "โครงงานวิจัย", en: "Research projects" }, text: { th: "TODO", en: "TODO" } },
-    { icon: "💻", title: { th: "เทคโนโลยีและโค้ดดิ้ง", en: "Tech & coding" }, text: { th: "TODO", en: "TODO" } },
-    { icon: "🧠", title: { th: "การคิดเชิงวิเคราะห์", en: "Critical thinking" }, text: { th: "TODO", en: "TODO" } },
-    { icon: "🌏", title: { th: "กิจกรรมนอกห้องเรียน", en: "Beyond the classroom" }, text: { th: "TODO", en: "TODO" } },
+    {
+      num: "1",
+      title: {
+        th: "วิทยาศาสตร์การแพทย์และชีววิทยา",
+        en: "Medical & Life Sciences",
+      },
+      text: {
+        th: "ปูพื้นฐานทางชีววิทยา สุขภาพของมนุษย์ และกระบวนการทางวิทยาศาสตร์ในระดับมัธยมปลาย",
+        en: "Foundations in biology, human health, and scientific method tailored for upper-secondary learners.",
+      },
+    },
+    {
+      num: "2",
+      title: {
+        th: "นวัตกรรมและการออกแบบเพื่อสุขภาพ",
+        en: "Health Innovation & Design",
+      },
+      text: {
+        th: "สำรวจแนวคิดเทคโนโลยีและนวัตกรรมสุขภาพที่ใช้งานได้จริงผ่านการแก้ปัญหาเชิงสร้างสรรค์",
+        en: "Exploring practical health ideas and technology through creative problem-solving.",
+      },
+    },
+    {
+      num: "3",
+      title: {
+        th: "มุมมองสุขภาพและสาธารณสุขโลก",
+        en: "Global & Community Health",
+      },
+      text: {
+        th: "เรียนรู้ระบบบริการสุขภาพ คุณภาพชีวิต และประเด็นความท้าทายด้านสาธารณสุขในปัจจุบัน",
+        en: "Examining healthcare systems, well-being, and contemporary public health challenges.",
+      },
+    },
+    {
+      num: "4",
+      title: {
+        th: "นิทรรศการและแนะแนวโดยรุ่นพี่",
+        en: "Student Exhibition & Advising",
+      },
+      text: {
+        th: "เข้าชมนิทรรศการร่วมกับกลุ่มนำชม พร้อมพูดคุยสอบถามรุ่นพี่และอาจารย์ประจำวิชาเอกโดยตรง",
+        en: "Visit the exhibition in guided groups and talk directly with GI students and teachers about the major.",
+      },
+    },
   ],
-  // Optional numbers row. Remove items you don't want.
   stats: [
-    { value: "TODO", label: { th: "นักเรียน", en: "Students" } },
-    { value: "TODO", label: { th: "โครงงาน", en: "Projects" } },
-    { value: "TODO", label: { th: "ปีที่ก่อตั้ง", en: "Founded" } },
+    { value: "~50", label: { th: "นักเรียนประมาณ 50 คน/รุ่น", en: "Students per Year" } },
+    { value: "4", label: { th: "รุ่นที่เปิดรับแล้ว (รุ่น 1–4)", en: "Cohorts to Date (Gen 1–4)" } },
+    { value: "M.4–M.6", label: { th: "ระดับมัธยมศึกษาตอนปลาย", en: "Upper Secondary Major" } },
   ],
 };
 
 export const SCHEDULE = [
-  // time, title, place
-  { time: "08:30", title: { th: "ลงทะเบียน / รับบัตร", en: "Check-in" }, place: { th: "TODO", en: "TODO" } },
-  { time: "09:00", title: { th: "พิธีเปิด และแนะนำโครงการ GI", en: "Opening & GI introduction" }, place: { th: "TODO", en: "TODO" } },
-  { time: "10:00", title: { th: "เยี่ยมชมบูธ / นิทรรศการโครงงาน", en: "Booths & project exhibition" }, place: { th: "TODO", en: "TODO" } },
-  { time: "12:00", title: { th: "พักกลางวัน", en: "Lunch break" }, place: { th: "", en: "" } },
-  { time: "13:00", title: { th: "Workshop และ Q&A กับรุ่นพี่", en: "Workshops & Q&A with students" }, place: { th: "TODO", en: "TODO" } },
-  { time: "15:30", title: { th: "ปิดงาน", en: "Closing" }, place: { th: "", en: "" } },
+  {
+    time: "01 · Check-In",
+    title: {
+      th: "แสดงรหัสผ่าน 6 หลักและรวมกลุ่มเข้าชม",
+      en: "Verify your 6-character pass code and join your assigned entry group.",
+    },
+    place: { th: "จุดลงทะเบียน GI · ห้องกำลังกำหนด", en: "GI Check-In Desk · Room TBA" },
+  },
+  {
+    time: "02 · Major Intro",
+    title: {
+      th: "แนะนำภาพรวมวิชาเอก Global Health Innovation",
+      en: "Brief orientation on the Global Health Innovation Major before entering the exhibition.",
+    },
+    place: { th: "โซนนิทรรศการ · ห้องกำลังกำหนด", en: "Exhibition Zone · TBA" },
+  },
+  {
+    time: "03 · Guided Tour",
+    title: {
+      th: "เดินชมนิทรรศการและผลงานนักเรียน GI เป็นกลุ่ม",
+      en: "Walk through GI student showcases and interactive stations together as a group.",
+    },
+    place: { th: "อาคารวิทยวิโรฒ · ชั้นกำลังกำหนด", en: "Witthayawirot Building · Floors TBA" },
+  },
+  {
+    time: "04 · Q&A Desk",
+    title: {
+      th: "ถาม–ตอบเรื่องแผนการเรียน การรับสมัคร และชีวิตในวิชาเอก",
+      en: "Ask GI students and teachers about coursework, M.4 admissions, and campus life.",
+    },
+    place: { th: "จุดแนะแนววิชาเอก GI · ห้องกำลังกำหนด", en: "GI Advising Area · TBA" },
+  },
 ];
 
-// Registration sessions. "capacity" is enforced by the server.
-// Changing an "id" after people register will orphan their records — add new ids instead.
 export const SESSIONS = [
-  { id: "morning", label: { th: "รอบเช้า (08:30–12:00)", en: "Morning (8:30–12:00)" }, capacity: 150 },
-  { id: "afternoon", label: { th: "รอบบ่าย (13:00–15:30)", en: "Afternoon (13:00–15:30)" }, capacity: 150 },
+  {
+    id: "morning",
+    label: { th: "รอบเข้าชมกลุ่มเช้า (เวลากำลังกำหนด)", en: "Morning Group Entry (Time TBA)" },
+    shortLabel: { th: "กลุ่มรอบเช้า", en: "Morning Group" },
+    time: "TBA",
+    capacity: 150,
+  },
+  {
+    id: "afternoon",
+    label: { th: "รอบเข้าชมกลุ่มบ่าย (เวลากำลังกำหนด)", en: "Afternoon Group Entry (Time TBA)" },
+    shortLabel: { th: "กลุ่มรอบบ่าย", en: "Afternoon Group" },
+    time: "TBA",
+    capacity: 150,
+  },
 ];
 
-// Booth categories for the map legend + filter. Colors are CSS colors.
 export const CATEGORIES = [
-  { id: "science", label: { th: "วิทยาศาสตร์", en: "Science" }, color: "#2f7de1" },
-  { id: "tech", label: { th: "เทคโนโลยี", en: "Technology" }, color: "#8b5cf6" },
-  { id: "math", label: { th: "คณิตศาสตร์", en: "Math" }, color: "#f59e0b" },
-  { id: "info", label: { th: "ข้อมูล / ลงทะเบียน", en: "Info / Check-in" }, color: "#10b981" },
-  { id: "food", label: { th: "อาหาร / พักผ่อน", en: "Food / Rest" }, color: "#ef4444" },
+  { id: "gi", label: { th: "ศูนย์วิทยาศาสตร์และสาย GI", en: "GI & Science Hub" }, color: "#dc2626" },
+  { id: "academic", label: { th: "อาคารเรียนและศิลปะ", en: "Academic & Arts" }, color: "#7c3aed" },
+  { id: "campus", label: { th: "ต้อนรับและกีฬา", en: "Reception & Facilities" }, color: "#16a34a" },
 ];
 
-// Floor plan. The map is a 100 × 60 grid. x,y = top-left corner, w,h = size.
-// Rooms are grey background shapes; booths sit on top and are clickable.
+// Coordinates sit on a 100 x 60 architectural percentage grid adapted from home.e-spsm.online/mapspsm/.
 export const MAP = {
   rooms: [
-    { x: 2, y: 2, w: 60, h: 34, label: { th: "หอประชุม (TODO)", en: "Hall (TODO)" } },
-    { x: 66, y: 2, w: 32, h: 34, label: { th: "ห้อง Lab (TODO)", en: "Lab room (TODO)" } },
-    { x: 2, y: 40, w: 96, h: 18, label: { th: "ทางเดิน / ลาน (TODO)", en: "Walkway / Courtyard (TODO)" } },
+    {
+      x: 25,
+      y: 19,
+      w: 41,
+      h: 20,
+      kind: "field",
+      label: { th: "สนามกีฬาและลานน้ำพุกลาง", en: "Central Sports Field & Fountain Plaza" },
+    },
   ],
-  entrance: { x: 46, y: 58, label: { th: "ทางเข้า", en: "Entrance" } },
+  entrance: { x: 52, y: 58, label: { th: "ทางเข้าหลัก · ซอยสุขุมวิท 23", en: "Main Gate · Sukhumvit Soi 23" } },
   booths: [
-    { id: "A1", x: 6, y: 8, w: 14, h: 10, cat: "science", name: { th: "TODO ชื่อบูธ", en: "TODO booth name" }, desc: { th: "TODO รายละเอียด", en: "TODO description" } },
-    { id: "A2", x: 24, y: 8, w: 14, h: 10, cat: "science", name: { th: "TODO ชื่อบูธ", en: "TODO booth name" }, desc: { th: "TODO รายละเอียด", en: "TODO description" } },
-    { id: "A3", x: 42, y: 8, w: 14, h: 10, cat: "math", name: { th: "TODO ชื่อบูธ", en: "TODO booth name" }, desc: { th: "TODO รายละเอียด", en: "TODO description" } },
-    { id: "A4", x: 6, y: 22, w: 14, h: 10, cat: "tech", name: { th: "TODO ชื่อบูธ", en: "TODO booth name" }, desc: { th: "TODO รายละเอียด", en: "TODO description" } },
-    { id: "A5", x: 24, y: 22, w: 14, h: 10, cat: "tech", name: { th: "TODO ชื่อบูธ", en: "TODO booth name" }, desc: { th: "TODO รายละเอียด", en: "TODO description" } },
-    { id: "A6", x: 42, y: 22, w: 14, h: 10, cat: "math", name: { th: "TODO ชื่อบูธ", en: "TODO booth name" }, desc: { th: "TODO รายละเอียด", en: "TODO description" } },
-    { id: "B1", x: 70, y: 8, w: 24, h: 10, cat: "tech", name: { th: "TODO Workshop", en: "TODO Workshop" }, desc: { th: "TODO รายละเอียด", en: "TODO description" } },
-    { id: "B2", x: 70, y: 22, w: 24, h: 10, cat: "science", name: { th: "TODO Lab demo", en: "TODO Lab demo" }, desc: { th: "TODO รายละเอียด", en: "TODO description" } },
-    { id: "C1", x: 36, y: 44, w: 24, h: 10, cat: "info", name: { th: "จุดลงทะเบียน", en: "Check-in desk" }, desc: { th: "แสดงรหัสยืนยันการลงทะเบียนที่นี่", en: "Show your registration code here." } },
-    { id: "C2", x: 6, y: 44, w: 22, h: 10, cat: "food", name: { th: "จุดพักผ่อน / น้ำดื่ม", en: "Rest area / Water" }, desc: { th: "TODO", en: "TODO" } },
-    { id: "C3", x: 70, y: 44, w: 24, h: 10, cat: "info", name: { th: "Q&A กับรุ่นพี่", en: "Ask a GI student" }, desc: { th: "TODO", en: "TODO" } },
+    {
+      id: "WW",
+      x: 24,
+      y: 3,
+      w: 38,
+      h: 13,
+      cat: "gi",
+      color: "#dc2626",
+      shortName: { th: "อาคารวิทยวิโรฒ", en: "Witthayawirot" },
+      name: { th: "อาคารวิทยวิโรฒ (Witthayawirot Building)", en: "Witthayawirot Building" },
+      desc: {
+        th: "อาคารเรียนหลัก 9 ชั้นของฝ่ายมัธยม เป็นที่ตั้งของสาขาวิทยาศาสตร์และห้องปฏิบัติการวิทยาศาสตร์ (ชั้น 6 และ 8) รวมถึงฝ่ายวิชาการและแนะแนว (ชั้น 2) โดยห้องจัดนิทรรศการและจุดเช็คอินของสาย GI จะประกาศยืนยันอีกครั้ง",
+        en: "Primary 9-story academic tower housing Science & Science Labs (Fl. 6 & Fl. 8) and Academic Affairs / Guidance (Fl. 2). Exact GI Open House exhibition rooms and check-in desk will be confirmed soon.",
+      },
+      floors: {
+        th: [
+          "ชั้น G / M: ประชาสัมพันธ์ อุปกรณ์การเรียน และสำนักอำนวยการ",
+          "ชั้น 2: ฝ่ายวิชาการ งานแนะแนว ไอซีที และห้องสมุด",
+          "ชั้น 6: สาขาวิทยาศาสตร์และห้องปฏิบัติการวิทยาศาสตร์",
+          "ชั้น 8: ห้องปฏิบัติการวิจัยและห้องปฏิบัติการวิทยาศาสตร์",
+          "ชั้น 9: คอมพิวเตอร์ เครื่องตัดเลเซอร์ และห้องเรียน",
+        ],
+        en: [
+          "Fl. G / M: Student Supplies, Print Center & Director Offices",
+          "Fl. 2: Academic Affairs, Guidance, ICT & Library",
+          "Fl. 6: Science Department & Science Laboratories",
+          "Fl. 8: Research Suites & Science Laboratories",
+          "Fl. 9: Computer Science, Laser Cutter & Classrooms",
+        ],
+      },
+      tags: { th: ["ห้อง 1209–1912", "นิทรรศการ GI (รอยืนยัน)"], en: ["Rooms 1209–1912", "GI Venue TBA"] },
+    },
+    {
+      id: "B5",
+      x: 3,
+      y: 4,
+      w: 18,
+      h: 16,
+      cat: "academic",
+      color: "#7c3aed",
+      shortName: { th: "อาคาร 5", en: "Building 5" },
+      name: { th: "อาคาร 5 (Building 5)", en: "Building 5" },
+      desc: {
+        th: "อาคารเรียนด้านทิศตะวันตกของสนามกลาง ประกอบด้วยห้องพยาบาล ชั้นเรียน และห้องพักอาจารย์",
+        en: "Western academic wing overlooking the sports field with infirmary, homerooms, and language classrooms.",
+      },
+      floors: {
+        th: [
+          "ชั้น 1: ห้องพยาบาล และห้องเรียนระดับปฐมวัย",
+          "ชั้น 2–4: ห้องเรียน และห้องพักอาจารย์",
+          "ชั้น 5: สาขาวิชาภาษาตะวันออก",
+        ],
+        en: [
+          "Fl. 1: Campus Infirmary & Pre-school",
+          "Fl. 2–4: General Classrooms & Faculty Offices",
+          "Fl. 5: Eastern Languages Department",
+        ],
+      },
+      tags: { th: ["ห้อง 522–557", "อาคารเรียน"], en: ["Rooms 522–557", "Academic Wing"] },
+    },
+    {
+      id: "B6",
+      x: 3,
+      y: 23,
+      w: 18,
+      h: 12,
+      cat: "academic",
+      color: "#db2777",
+      shortName: { th: "อาคาร 6", en: "Building 6" },
+      name: { th: "อาคาร 6 (Building 6)", en: "Building 6" },
+      desc: {
+        th: "อาคารปฏิบัติการศิลปะและห้องเรียนประจำกลุ่มสาระศิลปศึกษา",
+        en: "Studio art classrooms and creative workshop spaces on the west side of campus.",
+      },
+      floors: {
+        th: ["ชั้น 1–3: ห้องปฏิบัติการศิลปะและห้องเรียน (61X–63X)"],
+        en: ["Fl. 1–3: Art Studios & Classrooms (61X–63X)"],
+      },
+      tags: { th: ["ห้อง 61X–63X", "ศิลปะ"], en: ["Rooms 61X–63X", "Art Labs"] },
+    },
+    {
+      id: "B2",
+      x: 3,
+      y: 38,
+      w: 18,
+      h: 14,
+      cat: "academic",
+      color: "#2563eb",
+      shortName: { th: "อาคาร 2", en: "Building 2" },
+      name: { th: "อาคาร 2 (Building 2)", en: "Building 2" },
+      desc: {
+        th: "อาคารปฏิบัติการงานพื้นฐานอาชีพ การโรงแรม เกษตร และทัศนศิลป์",
+        en: "Home economics, hospitality, visual arts, and VADD studio classrooms.",
+      },
+      floors: {
+        th: [
+          "ชั้น 1: ปฏิบัติการอาหาร การโรงแรม และเกษตร",
+          "ชั้น 2: ห้องเรียนและห้องพักอาจารย์",
+          "ชั้น 3: สาขาทัศนศิลป์และ VADD",
+        ],
+        en: [
+          "Fl. 1: Culinary, Hospitality & Applied Trades Workshops",
+          "Fl. 2: Classrooms & Faculty Offices",
+          "Fl. 3: Visual Arts & VADD Studios",
+        ],
+      },
+      tags: { th: ["ห้อง 21X–23X", "ปฏิบัติการศิลป์"], en: ["Rooms 21X–23X", "Visual Arts"] },
+    },
+    {
+      id: "SP",
+      x: 66,
+      y: 3,
+      w: 31,
+      h: 13,
+      cat: "campus",
+      color: "#52525b",
+      shortName: { th: "ศูนย์กีฬาและสุขภาพ", en: "Sports & Health Center" },
+      name: { th: "ศูนย์ส่งเสริมพัฒนากีฬาและสุขภาพ", en: "Sports & Health Promotion Center" },
+      desc: {
+        th: "ศูนย์กีฬาและสุขภาพครบวงจรทางทิศตะวันออกเฉียงเหนือของโรงเรียน",
+        en: "Indoor aquatic, fitness, and athletic training complex at the northeast corner of campus.",
+      },
+      floors: {
+        th: [
+          "ชั้น 1: สระว่ายน้ำ",
+          "ชั้น 2: ศูนย์ฟิตเนส",
+          "ชั้น 3: ห้องเรียน",
+        ],
+        en: [
+          "Fl. 1: Swimming Pool",
+          "Fl. 2: Fitness Center",
+          "Fl. 3: Physical Education Classrooms",
+        ],
+      },
+      tags: { th: ["ห้อง 731", "กีฬาและสุขภาพ"], en: ["Zone 731", "Athletics"] },
+    },
+    {
+      id: "B9",
+      x: 70,
+      y: 19,
+      w: 27,
+      h: 16,
+      cat: "academic",
+      color: "#d97706",
+      shortName: { th: "อาคาร 9 และ 10", en: "Buildings 9 & 10" },
+      name: { th: "อาคาร 9 และ อาคาร 10", en: "Buildings 9 & 10" },
+      desc: {
+        th: "อาคารเรียน 2 ชั้นทางด้านตะวันออกของสนามกีฬา",
+        en: "Two-story twin classroom wings lining the east side of the central sports field.",
+      },
+      floors: {
+        th: [
+          "อาคาร 9 (911–923): ห้องเรียน 2 ชั้น",
+          "อาคาร 10 (1011–1023): ห้องเรียน 2 ชั้น",
+        ],
+        en: [
+          "Building 9 (911–923): 2-Story Classrooms",
+          "Building 10 (1011–1023): 2-Story Classrooms",
+        ],
+      },
+      tags: { th: ["ห้อง 911–1023", "อาคารเรียน"], en: ["Rooms 911–1023", "East Wing"] },
+    },
+    {
+      id: "SK",
+      x: 25,
+      y: 42,
+      w: 25,
+      h: 11,
+      cat: "academic",
+      color: "#ca8a04",
+      shortName: { th: "อาคารศูนย์ศักยวิโรฒ", en: "Sakkayawirot" },
+      name: { th: "อาคารศูนย์ศักยวิโรฒ (Sakkayawirot Building)", en: "Sakkayawirot Building" },
+      desc: {
+        th: "ศูนย์สาธิตการศึกษาพิเศษและห้องเรียนเฉพาะทางใกล้ลานน้ำพุกลาง",
+        en: "Special Education Demonstration Center and classrooms facing the courtyard plaza.",
+      },
+      floors: {
+        th: ["ห้อง 811–814: ศูนย์สาธิตการศึกษาพิเศษและห้องเรียน"],
+        en: ["Rooms 811–814: Special Education Demonstration Center"],
+      },
+      tags: { th: ["ห้อง 811–814", "ศูนย์ศักยวิโรฒ"], en: ["Rooms 811–814", "Center"] },
+    },
+    {
+      id: "CH",
+      x: 54,
+      y: 42,
+      w: 43,
+      h: 11,
+      cat: "campus",
+      color: "#16a34a",
+      shortName: { th: "อาคารเฉลิมพระเกียรติฯ", en: "Chalermphrakiat" },
+      name: { th: "อาคารเฉลิมพระเกียรติฯ (Chalermphrakiat Building)", en: "Chalermphrakiat Building" },
+      desc: {
+        th: "อาคารอเนกประสงค์ด้านหน้าโรงเรียน ประกอบด้วยโรงอาหาร จุดต้อนรับ ดนตรี นาฏศิลป์ โรงยิม และหลักสูตรนานาชาติ",
+        en: "Front multi-purpose building housing the school canteen, reception, performing arts, gymnasium, and International Program.",
+      },
+      floors: {
+        th: [
+          "ชั้น 1 / M: โรงอาหาร โถงต้อนรับ และสมาคมผู้ปกครองและครู (PTA)",
+          "ชั้น 2–3: ดนตรี นาฏศิลป์ และโรงยิมเนเซียม",
+          "ชั้น 4–9: สำนักงานและห้องเรียนหลักสูตรนานาชาติ (SPIP)",
+        ],
+        en: [
+          "Fl. 1 / M: Canteen, Reception & PTA Lounge",
+          "Fl. 2–3: Performing Arts, Music & Gymnasium",
+          "Fl. 4–9: International Program (SPIP) Classrooms",
+        ],
+      },
+      tags: { th: ["ห้อง 32XX–39XX", "โถงต้อนรับและโรงอาหาร"], en: ["Rooms 32XX–39XX", "Reception & Canteen"] },
+    },
   ],
 };
 
 export const FAQ = [
-  { q: { th: "ต้องลงทะเบียนล่วงหน้าไหม?", en: "Do I need to register?" }, a: { th: "แนะนำให้ลงทะเบียนล่วงหน้าเพื่อสำรองที่นั่ง (TODO: ยืนยันนโยบาย)", en: "Yes, please register to reserve a spot. (TODO: confirm policy)" } },
-  { q: { th: "ผู้ปกครองเข้าร่วมได้ไหม?", en: "Can parents come?" }, a: { th: "ได้ (TODO)", en: "Yes. (TODO)" } },
-  { q: { th: "มีที่จอดรถไหม?", en: "Is there parking?" }, a: { th: "TODO", en: "TODO" } },
-  { q: { th: "ควรแต่งกายอย่างไร?", en: "What should I wear?" }, a: { th: "TODO", en: "TODO" } },
+  {
+    q: {
+      th: "การเข้าชมงานแบบกลุ่มคืออะไร และลงทะเบียนอย่างไร?",
+      en: "How does Guided Group Entry work, and how many visitors can join one pass?",
+    },
+    a: {
+      th: "งาน GI Open House 2027 เปิดให้เข้าชมฟรีแบบเป็นกลุ่มตามรอบ (รอบเช้าหรือรอบบ่าย) โดยสามารถลงทะเบียนล่วงหน้า 1–5 คนต่อ 1 กลุ่ม เพื่อรับรหัสผ่าน 6 หลักสำหรับแสดงที่จุดเช็คอิน",
+      en: "Admission is free. Visitors tour the GI exhibition together in guided groups across either the Morning or Afternoon group window. You can register 1 to 5 visitors on a single reservation to receive one shared 6-character pass code.",
+    },
+  },
+  {
+    q: {
+      th: "กำหนดวัน เวลา และห้องจัดกิจกรรมจะประกาศเมื่อใด?",
+      en: "When will the exact Open House date and room numbers be confirmed?",
+    },
+    a: {
+      th: "ขณะนี้วันจัดงานและเวลาแต่ละรอบอยู่ระหว่างการยืนยันอย่างเป็นทางการ (Date TBA · 2027) สามารถลงทะเบียนสำรองสิทธิ์ไว้ล่วงหน้าและติดตามประกาศห้องจัดแสดงได้ที่ Instagram @gi.spsm",
+      en: "The official event date, round schedule, and specific Witthayawirot exhibition rooms are currently TBA. You can reserve your group spot now and watch @gi.spsm on Instagram for final room and schedule announcements.",
+    },
+  },
+  {
+    q: {
+      th: "ต้องนำอะไรมาแสดงในวันงาน?",
+      en: "What should our group bring on the day of the event?",
+    },
+    a: {
+      th: "เพียงบันทึกภาพบัตรผ่าน PNG หรือจดรหัส 6 หลักมาแสดงที่จุดเช็คอิน GI เพื่อยืนยันสิทธิ์และเดินชมพร้อมกลุ่มนำชม",
+      en: "Simply save your Pass PNG or bring your 6-character pass code to the GI Check-In Desk to join your guided group.",
+    },
+  },
+  {
+    q: {
+      th: "การเดินทางมายังโรงเรียนสาธิต มศว ประสานมิตร (ฝ่ายมัธยม)",
+      en: "How do we travel to SWU Prasarnmit Secondary Campus?",
+    },
+    a: {
+      th: "โรงเรียนตั้งอยู่ที่ 176 ซอยสุขุมวิท 23 เดินทางสะดวกด้วย BTS อโศก (ทางออก 3), MRT สุขุมวิท / เพชรบุรี, Airport Rail Link มักกะสัน หรือเรือคลองแสนแสบท่าประสานมิตร",
+      en: "Campus address: 176 Sukhumvit Soi 23, Watthana, Bangkok. Reachable via BTS Asok (Exit 3), MRT Sukhumvit or Phetchaburi, Airport Rail Link Makkasan, or the Khlong Saen Saep boat at Prasanmit Pier.",
+    },
+  },
 ];
