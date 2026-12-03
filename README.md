@@ -56,6 +56,8 @@ The D1 database `gi-openhouse` already exists, and the table is created.
 
 After that, every push to `main` redeploys automatically.
 
+**Branch previews:** pushes to other branches are built with `npx wrangler preview`, which uses the `previews` block in `wrangler.jsonc` and a separate database, `gi-openhouse-preview`, so test sign-ups stay out of the live list. A new file in `migrations/` has to be applied to it too: `npx wrangler d1 execute gi-openhouse-preview --remote --file migrations/<file>.sql`. Secrets are separate as well: `/admin` on a preview needs its own `ADMIN_KEY` (`npx wrangler preview secret put ADMIN_KEY`).
+
 ## Run locally
 
 ```bash
