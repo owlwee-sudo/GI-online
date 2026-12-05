@@ -164,7 +164,7 @@ function renderFooter() {
         <a href="${esc(EVENT.openChat)}" target="_blank" rel="noopener noreferrer">${esc(s("linkOpenChat"))}</a>
         <a href="${esc(EVENT.mapsUrl)}" target="_blank" rel="noopener noreferrer">${esc(s("linkMaps"))}</a>
         <a href="${esc(EVENT.campusMapUrl)}" target="_blank" rel="noopener noreferrer">${esc(s("linkCampus"))}</a>
-        <a href="mailto:${esc(EVENT.contactEmail)}">${esc(s("linkContact"))}</a>
+        ${EVENT.contactEmail ? `<a href="mailto:${esc(EVENT.contactEmail)}">${esc(s("linkContact"))}</a>` : ""}
       </nav>
     </div>
     <div class="footer-bottom">

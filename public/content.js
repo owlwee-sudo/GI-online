@@ -28,7 +28,7 @@ export const EVENT = {
   },
   mapsUrl: "https://maps.google.com/?q=Satit+Prasarnmit+Secondary",
   campusMapUrl: "https://home.e-spsm.online/mapspsm/",
-  contactEmail: "gi.openhouse@example.com",
+  contactEmail: "", // add a real address to show a "Contact" link in the footer
   instagram: "https://instagram.com/gi.spsm",
   instagramHandle: "@gi.spsm",
   openChat: "https://line.me/ti/g2/edaQGV1F5IABz1YZGYKNENVBe7TgZ9sK7WjNMQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default",

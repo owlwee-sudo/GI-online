@@ -54,7 +54,7 @@ wrangler.jsonc   Cloudflare config
 `src/seo.js` runs in the Worker. It fills each page's text into the HTML before it is sent (most AI crawlers don't run JavaScript), serves Thai versions under `/th` (`/th/about`, …), adds the canonical, language, social-share and structured-data tags, and builds `/sitemap.xml` and `/llms.txt` from `content.js`. `public/robots.txt` and the share image `public/assets/og.png` are plain files.
 
 - Set `EVENT.startsAt` in `content.js` (for example `2027-01-16T09:00:00+07:00`) once the date is confirmed. Event structured data then appears by itself.
-- Replace `contactEmail` with a real address. Until then it is left out of everything the server sends to crawlers.
+- `contactEmail` is empty, so no Contact link is shown. Add a real address there and the footer link and structured-data email appear.
 - A new page needs an entry in `PAGES` (`src/seo.js`), `PAGE_PATHS` (`public/site.js`) and `run_worker_first` (`wrangler.jsonc`).
 
 ## Deploy (one-time setup)

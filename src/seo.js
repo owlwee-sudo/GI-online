@@ -54,7 +54,7 @@ const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").
 const t = (val, lang) => (val && typeof val === "object" ? val[lang] ?? val.en ?? "" : val ?? "");
 const s = (key, lang) => STR[lang][key] ?? STR.en[key] ?? "";
 const pad2 = (n) => String(n).padStart(2, "0");
-// The seed address in content.js is a placeholder; never publish it to crawlers.
+// Empty until there is a real address; never publish an example.com placeholder to crawlers.
 const realEmail = () => (/@example\.(com|org|net)$/i.test(EVENT.contactEmail) ? "" : EVENT.contactEmail);
 
 const localPath = (path, lang) => (lang === "th" ? (path === "/" ? "/th" : `/th${path}`) : path);
