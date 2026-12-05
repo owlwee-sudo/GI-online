@@ -3,96 +3,88 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GI Open House 2027</title>
-  <meta name="description" content="Every cure starts with a question. Global Health Innovation, SWU Prasarnmit Secondary. Open House 2027." />
+  <title>GI Open House 2027 — Global Health Innovation</title>
+  <meta name="description" content="Every cure starts with a question. Global Health Innovation at SWU Prasarnmit Secondary. GI Open House 2027 on Sunday, January 24, 2027." />
   <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
     rel="stylesheet"
   />
-  <style>
-    :root {
-      --bg: #ffffff;
-      --ink: #0a0a0a;
-      --muted: #71717a;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html, body { height: 100%; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      min-height: 100svh;
-      padding: 28px clamp(20px, 6vw, 72px);
-    }
-
-    /* Quote */
-    main {
-      align-self: center;
-      max-width: 34rem;
-      padding: 12vh 0;
-    }
-
-    figure { margin: 0; }
-
-    blockquote { margin: 0; }
-    blockquote p {
-      margin: 0;
-      font-size: clamp(2rem, 5.5vw, 3.25rem);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      text-indent: -0.4em; /* lets the opening quote mark hang */
-    }
-
-    figcaption {
-      margin-top: 22px;
-      font-size: 0.9375rem;
-      color: var(--muted);
-    }
-
-    figcaption h1 { all: inherit; display: inline; }
-
-    /* Footer */
-    footer {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Lines arrive one at a time */
-    .reveal { opacity: 0; transform: translateY(6px); animation: in 0.7s ease forwards; }
-    @keyframes in { to { opacity: 1; transform: none; } }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; animation: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="/site.css" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
-  <main>
-    <figure>
-      <blockquote class="reveal"><p>“Every cure starts with a&nbsp;question.”</p></blockquote>
-      <figcaption class="reveal"><h1>— Global Health Innovation</h1></figcaption>
-    </figure>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <section class="hero-quote" id="top">
+    <div class="hero-ascii" id="heroAscii" data-live="/assets/hero-density.webp" data-media="/assets/hero-ascii.webp" aria-hidden="true"></div>
+    <h1 data-i18n="quote" data-split>“Every cure starts with a question.”</h1>
+    <a class="scroll-cue" href="#here" aria-label="Scroll down" data-i18n-attr="aria-label:scroll">
+      <img class="ring" src="/assets/icons/scroll-circle.svg" width="81" height="81" alt="" />
+      <img class="arrow" src="/assets/icons/scroll-arrow.svg" width="34.5" height="22.0919" alt="" />
+    </a>
+  </section>
+
+  <header class="site-nav" id="siteNav"></header>
+
+  <main id="main">
+    <section class="screen" id="here">
+      <p class="lead-in" data-i18n="hereAt" data-reveal>here at</p>
+      <h2 class="h-display brand-title" data-i18n="brandTitle" data-reveal style="--d:120ms">Global Health Innovation.</h2>
+    </section>
+
+    <section class="screen" id="about">
+      <div class="col stack about-block" data-reveal>
+        <div class="about-intro">
+          <p class="eyebrow" data-i18n="aboutEyebrow">About the major</p>
+          <p class="statement" data-i18n-html="aboutStatement">An upper-secondary major bringing together <b>medical science</b>, <b>health innovation</b>, and <b>interdisciplinary inquiry</b>.</p>
+        </div>
+        <div class="stats" data-stats></div>
+      </div>
+    </section>
+
+    <section class="screen" id="explore">
+      <div class="col explore">
+        <div class="head" data-reveal>
+          <p class="eyebrow" data-i18n="exploreEyebrow">Inside the major</p>
+          <h2 class="h-section" data-i18n="exploreTitle">What you’ll explore.</h2>
+        </div>
+        <div class="x-list" data-explore></div>
+      </div>
+    </section>
+
+    <section class="screen" id="openhouse">
+      <div class="col stack oh-block" data-reveal>
+        <div class="oh-headline">
+          <p class="lead-in" data-i18n="joinUs">join us at</p>
+          <h2 class="h-display">GI Open House 2027.</h2>
+        </div>
+        <div class="facts" data-facts="home"></div>
+        <div class="cta">
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/openhouse#register" data-i18n="ctaRegister">Register now</a>
+            <a class="btn btn-secondary" href="/openhouse" data-i18n="ctaExplore">Explore OpenHouse</a>
+          </div>
+          <p class="small muted" data-i18n="ohNote">Free admission · Register 1–5 visitors on one pass</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="end-screen" id="question">
+      <section class="closing" data-reveal>
+        <h2 class="h-close" data-i18n="closeQ">What’s your question?</h2>
+        <p class="lead" data-i18n="closeSub">Bring it to the Open House and ask GI students and teachers in person.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="/openhouse#register" data-i18n="ctaRegister">Register now</a></div>
+      </section>
+      <footer class="site-footer" id="siteFooter"></footer>
+    </div>
   </main>
 
-  <footer>Satit Prasarnmit · Bangkok</footer>
-
-  <script>
-    // Stagger the lines so they appear one after another.
-    document.querySelectorAll(".reveal").forEach((el, i) => {
-      el.style.animationDelay = 150 + i * 220 + "ms";
-    });
-  </script>
+  <script type="module" src="/site.js"></script>
 </body>
 </html>

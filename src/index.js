@@ -1,6 +1,14 @@
 // GI Open House — Cloudflare Worker
-// Static files in /public are served automatically. This Worker only handles /api/* routes.
+// Static files in /public are served automatically. This Worker handles /api/* routes, and
+// the pages themselves so search engines and AI crawlers get filled-in HTML (see seo.js).
 import { SESSIONS } from "../public/content.js";
+import {
+  isGoogleWalletConfigured,
+  isSamsungWalletConfigured,
+  buildGoogleWalletUrl,
+  buildSamsungWalletUrl,
+} from "./wallet.js";
+import { matchPage, servePage, sitemap, llmsTxt } from "./seo.js";
 
 const ROLES = ["student", "parent", "teacher", "other"];
 const MAX_GUESTS = 5;
@@ -138,6 +146,47 @@ async function adminCheckin(request, env) {
   return json({ ok: true, already, registration: { ...row, checked_in: undo ? 0 : 1 } });
 }
 
+async function getWalletStatus(env) {
+  return json({
+    google: isGoogleWalletConfigured(env),
+    samsung: isSamsungWalletConfigured(env),
+  });
+}
+
+async function createWalletLink(request, url, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid" }, 400);
+  }
+
+  const provider = clean(body.provider, 20).toLowerCase();
+  const code = clean(body.code, 12).toUpperCase();
+  if ((provider !== "google" && provider !== "samsung") || !code) {
+    return json({ error: "invalid" }, 400);
+  }
+
+  const configured =
+    provider === "google" ? isGoogleWalletConfigured(env) : isSamsungWalletConfigured(env);
+  if (!configured) {
+    return json({ error: "not_configured", provider }, 503);
+  }
+
+  const row = await env.DB.prepare(
+    "SELECT code, name, session, guests, lang FROM registrations WHERE code = ?"
+  )
+    .bind(code)
+    .first();
+  if (!row) return json({ error: "not_found" }, 404);
+
+  const walletUrl =
+    provider === "google"
+      ? await buildGoogleWalletUrl(row, env, url.origin)
+      : await buildSamsungWalletUrl(row, env);
+  return json({ ok: true, provider, url: walletUrl });
+}
+
 // ---------- Router ----------
 export default {
   async fetch(request, env) {
@@ -148,6 +197,8 @@ export default {
     try {
       if (pathname === "/api/sessions" && method === "GET") return await getSessions(env);
       if (pathname === "/api/register" && method === "POST") return await register(request, env);
+      if (pathname === "/api/wallet/status" && method === "GET") return await getWalletStatus(env);
+      if (pathname === "/api/wallet/link" && method === "POST") return await createWalletLink(request, url, env);
 
       if (pathname.startsWith("/api/admin/")) {
         if (!env.ADMIN_KEY) return json({ error: "admin_disabled" }, 503);
@@ -157,6 +208,16 @@ export default {
       }
 
       if (pathname.startsWith("/api/")) return json({ error: "not_found" }, 404);
+
+      if (method === "GET" || method === "HEAD") {
+        if (pathname === "/sitemap.xml") return sitemap();
+        if (pathname === "/llms.txt") return llmsTxt();
+        const page = matchPage(pathname);
+        if (page?.lang === "th" && pathname.endsWith("/")) {
+          return Response.redirect(new URL(pathname.slice(0, -1) + url.search, url).toString(), 308);
+        }
+        if (page) return await servePage(request, env, page);
+      }
     } catch (e) {
       console.error(e);
       return json({ error: "server" }, 500);

@@ -1,0 +1,6 @@
+# gi-spsm.com — search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://gi-spsm.com/sitemap.xml
