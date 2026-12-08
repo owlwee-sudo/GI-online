@@ -110,3 +110,4 @@ Register an Event Ticket card in the Samsung Wallet Partner Portal and upload yo
 - `SAMSUNG_WALLET_PRIVATE_KEY` — Partner PKCS#8 RSA private key PEM matching the uploaded CSR
 - `SAMSUNG_WALLET_SAMSUNG_PUBLIC_KEY` — Samsung Wallet encryption public key or X.509 certificate PEM (`-----BEGIN CERTIFICATE-----` or `-----BEGIN PUBLIC KEY-----`)
 - `SAMSUNG_WALLET_BASE_URL` — Optional ATW base URL (defaults to `https://a.swallet.link/atw/v3`)
+
